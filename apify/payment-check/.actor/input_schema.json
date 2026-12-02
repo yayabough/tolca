@@ -1,0 +1,33 @@
+{
+    "title": "x402 Payment Check",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Seller URLs",
+            "type": "array",
+            "description": "Paid x402 endpoints to check, one per line. Tolca reads each seller's 402 payment request itself (GET, then POST) and never pays it.",
+            "editor": "stringList",
+            "prefill": ["https://tolca.tonbot.ca/v1/sanctions-check"]
+        },
+        "network": {
+            "title": "Network",
+            "type": "string",
+            "description": "Optional: which network to check when a seller offers several (base, solana, polygon, arbitrum, or a CAIP-2 id like eip155:8453). Default: Base.",
+            "editor": "textfield"
+        },
+        "sellerName": {
+            "title": "Seller company name",
+            "type": "string",
+            "description": "Optional: the seller's company name, also screened against US, UK, EU and Canadian sanctions lists. Applied to every URL.",
+            "editor": "textfield"
+        },
+        "liveSellerCheck": {
+            "title": "Compare with the seller's live 402",
+            "type": "boolean",
+            "description": "Also compare the invoice with the seller's own live payment request at the resource URL.",
+            "default": false
+        }
+    },
+    "required": ["urls"]
+}

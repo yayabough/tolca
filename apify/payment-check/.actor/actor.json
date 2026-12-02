@@ -1,0 +1,37 @@
+{
+    "actorSpecification": 1,
+    "name": "x402-payment-check",
+    "title": "x402 Payment Check: is this seller safe to pay?",
+    "description": "Check x402 sellers before an agent pays them: payTo wallet vs OFAC sanctions and Circle's USDC freeze list, official USDC, price and wallet vs the public listing. One verdict per URL with an Ed25519-signed receipt.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "views": {
+                "overview": {
+                    "title": "Verdicts",
+                    "transformation": {
+                        "fields": ["url", "action", "risk_score", "reasons", "network", "pay_to", "amount_usd", "invoice_sha256", "checked_at"]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "url": { "label": "Seller URL", "format": "link" },
+                            "action": { "label": "Verdict", "format": "text" },
+                            "risk_score": { "label": "Risk", "format": "number" },
+                            "reasons": { "label": "Reasons", "format": "array" },
+                            "network": { "label": "Network", "format": "text" },
+                            "pay_to": { "label": "Pay to", "format": "text" },
+                            "amount_usd": { "label": "Price (USD)", "format": "number" },
+                            "invoice_sha256": { "label": "Invoice hash", "format": "text" },
+                            "checked_at": { "label": "Checked at", "format": "date" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
