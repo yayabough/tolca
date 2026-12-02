@@ -14,24 +14,62 @@
                 "overview": {
                     "title": "Verdicts",
                     "transformation": {
-                        "fields": ["url", "action", "risk_score", "reasons", "network", "pay_to", "amount_usd", "invoice_sha256", "checked_at"]
+                        "fields": [
+                            "url",
+                            "action",
+                            "risk_score",
+                            "reasons",
+                            "network",
+                            "pay_to",
+                            "amount_usd",
+                            "invoice_sha256",
+                            "checked_at"
+                        ]
                     },
                     "display": {
                         "component": "table",
                         "properties": {
-                            "url": { "label": "Seller URL", "format": "link" },
-                            "action": { "label": "Verdict", "format": "text" },
-                            "risk_score": { "label": "Risk", "format": "number" },
-                            "reasons": { "label": "Reasons", "format": "array" },
-                            "network": { "label": "Network", "format": "text" },
-                            "pay_to": { "label": "Pay to", "format": "text" },
-                            "amount_usd": { "label": "Price (USD)", "format": "number" },
-                            "invoice_sha256": { "label": "Invoice hash", "format": "text" },
-                            "checked_at": { "label": "Checked at", "format": "date" }
+                            "url": {
+                                "label": "Seller URL",
+                                "format": "link"
+                            },
+                            "action": {
+                                "label": "Verdict",
+                                "format": "text"
+                            },
+                            "risk_score": {
+                                "label": "Risk",
+                                "format": "number"
+                            },
+                            "reasons": {
+                                "label": "Reasons",
+                                "format": "array"
+                            },
+                            "network": {
+                                "label": "Network",
+                                "format": "text"
+                            },
+                            "pay_to": {
+                                "label": "Pay to",
+                                "format": "text"
+                            },
+                            "amount_usd": {
+                                "label": "Price (USD)",
+                                "format": "number"
+                            },
+                            "invoice_sha256": {
+                                "label": "Invoice hash",
+                                "format": "text"
+                            },
+                            "checked_at": {
+                                "label": "Checked at",
+                                "format": "date"
+                            }
                         }
                     }
                 }
             }
         }
-    }
+    },
+    "output": "./output_schema.json"
 }

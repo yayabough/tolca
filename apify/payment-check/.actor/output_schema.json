@@ -1,0 +1,19 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "x402 Payment Check output",
+    "description": "One row per seller URL: the verdict (allow, review, block or error), the reasons, the wallet, the price, the invoice hash and a link to Tolca's signed receipt.",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Verdicts",
+            "description": "Table of verdicts, one row per seller URL.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "results": {
+            "type": "string",
+            "title": "Full results (JSON)",
+            "description": "Every row with Tolca's full answer in the raw field: all checks, sources and the Ed25519-signed receipt.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
